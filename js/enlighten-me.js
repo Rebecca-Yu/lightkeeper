@@ -100,7 +100,7 @@ function renderLetters() {
         const letter = String.fromCharCode(97 + i);
         const btn = document.createElement("button");
         btn.textContent = letter.toUpperCase();
-        btn.className = "btn btn-light fs-2 square-btn";
+        btn.className = "btn btn-light fs-1 square-btn";
         btn.onclick = () => guessLetter(letter, btn);
         letters.appendChild(btn);
     }
