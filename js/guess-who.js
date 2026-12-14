@@ -146,13 +146,13 @@ function handleGuess(guessName) {
     nextClueBtn.disabled = true;
     nextCharacterBtn.disabled = false;
     if (index >= order.length - 1) {
-      clueBox.innerHTML = `<p>Correct! +${pts} points.</p><p>No more characters!</p>`;
+      clueBox.innerHTML = `<p class="text-success">Correct! +${pts} points.</p><p class="text-danger">No more characters!</p>`;
       nextCharacterBtn.disabled = true;
       timeModalHeader.textContent = "No more characters!";
       endGame();
     }
     else {
-      clueBox.innerHTML = `<p>Correct! +${pts} points.</p><p>Select "Next Round" <i class="bi bi-arrow-right"></i></p>`;
+      clueBox.innerHTML = `<p class="text-success">Correct! +${pts} points.</p><p class="text-muted fs-6">Select "Next Round" <i class="bi bi-arrow-right"></i></p>`;
     }
 
     guessBtn.classList.remove("btn-light");
@@ -163,7 +163,7 @@ function handleGuess(guessName) {
     score -= 100;
     scoreEl.textContent = score;
     clueHeader.textContent = ``;
-    clueBox.textContent = "Incorrect guess. -100 points.";
+    clueBox.innerHTML = `<p class="text-danger">Incorrect guess. -100 points.</p>`;
     setTimeout(() => {
       clueHeader.textContent = `CLUE #${clueNumber}`;
       clueBox.textContent = `${currentCharacter.clues[clueNumber - 1]}`;

@@ -75,7 +75,7 @@
         "level":  "NORMAL",
         "score":  "500",
         "clue1":  "What am I?",
-        "clue2":  "The feeling of compassion is the beginning of me.",
+        "clue2":  "The sense of compassion is the beginning of me.",
         "clue2-datatype":  "text",
         "answer":  "benevolence",
         "guess-limit":  "9"
@@ -84,7 +84,7 @@
         "level":  "NORMAL",
         "score":  "500",
         "clue1":  "Complete this sentence.",
-        "clue2":  "The feeling of shame and dislike for evil is the beginning of ______.",
+        "clue2":  "The sense of shame and adversion to wrong is the beginning of ______.",
         "clue2-datatype":  "text",
         "answer":  "righteousness",
         "guess-limit":  "9"
@@ -93,7 +93,7 @@
         "level":  "NORMAL",
         "score":  "500",
         "clue1":  "What am I?",
-        "clue2":  "The feeling of modesty and yielding is the beginning of me.",
+        "clue2":  "The sense of courtesy and yielding is the beginning of me.",
         "clue2-datatype":  "text",
         "answer":  "propriety",
         "guess-limit":  "8"
@@ -294,6 +294,297 @@
         "clue2":  "A good leader should lead by ________.",
         "clue2-datatype":  "text",
         "answer":  "example",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "Who is the ban wu of this class?",
+        "clue2-datatype":  "text",
+        "answer":  "aunty ivy",
+        "guess-limit":  "8"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "Who is the ban wu of this class?",
+        "clue2-datatype":  "text",
+        "answer":  "aunty ivy",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "Who is the protagonist of “The Sheep Detective”?",
+        "clue2-datatype":  "text",
+        "answer":  "lily",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What is the name of the tao song we are singing?",
+        "clue2-datatype":  "text",
+        "answer":  "hearts and hands connected",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "What is the name of the movie we watched?",
+        "clue2-datatype":  "text",
+        "answer":  "the sheep detective",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "The name of this class is: the ______ learning class for adolescents in the year of bing wu",
+        "clue2-datatype":  "text",
+        "answer":  "aspirational",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "Who is the hu mian zhe?",
+        "clue2-datatype":  "text",
+        "answer":  "uncle chen",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "Who is the hu mian zhe?",
+        "clue2-datatype":  "text",
+        "answer":  "uncle chen",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "God has given us 2 gifts: ______ and conscience.",
+        "clue2-datatype":  "text",
+        "answer":  "freewill",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What suburb are we in right now?",
+        "clue2-datatype":  "text",
+        "answer":  "jandakot",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What does GP stand for?",
+        "clue2-datatype":  "text",
+        "answer":  "guiding person",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "What does GP stand for?",
+        "clue2-datatype":  "text",
+        "answer":  "guiding person",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What does CP stand for?",
+        "clue2-datatype":  "text",
+        "answer":  "class participant",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "What does CP stand for?",
+        "clue2-datatype":  "text",
+        "answer":  "class participant",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What does SA stand for?",
+        "clue2-datatype":  "text",
+        "answer":  "service attendant",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "What does SA stand for?",
+        "clue2-datatype":  "text",
+        "answer":  "service attendant",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "Who delivered the topic this morning?",
+        "clue2-datatype":  "text",
+        "answer":  "jono",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "Who delivered the topic this morning?",
+        "clue2-datatype":  "text",
+        "answer":  "jono",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "Yesterday’s activity was entitled The Great _____ Adventure.",
+        "clue2-datatype":  "text",
+        "answer":  "mind",
+        "guess-limit":  "8"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "Yesterday’s activity was entitled The Great _____ Adventure.",
+        "clue2-datatype":  "text",
+        "answer":  "mind",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "The name of the ice-breaker was Building a New ___________.",
+        "clue2-datatype":  "text",
+        "answer":  "civilisation",
+        "guess-limit":  "8"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "The name of the ice-breaker was Building a New ___________.",
+        "clue2-datatype":  "text",
+        "answer":  "civilisation",
+        "guess-limit":  "8"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "What time do you have to wake up tomorrow? ______ am.",
+        "clue2-datatype":  "text",
+        "answer":  "seven",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "What time do you have to wake up tomorrow? ______ am.",
+        "clue2-datatype":  "text",
+        "answer":  "seven",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "What is the name of this activity?",
+        "clue2-datatype":  "text",
+        "answer":  "lightkeeper",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What is the name of this activity?",
+        "clue2-datatype":  "text",
+        "answer":  "lightkeeper",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "\"If there\u0027s one secret to happiness in my life, it\u0027s taking care of the kindest creatures on Earth, _____!\" - George",
+        "clue2-datatype":  "text",
+        "answer":  "sheep",
+        "guess-limit":  "6"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "Who delivered the class guidelines on day 1?",
+        "clue2-datatype":  "text",
+        "answer":  "ben",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "Who delivered the class guidelines on day 1?",
+        "clue2-datatype":  "text",
+        "answer":  "ben",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "What is George\u0027s occupation in The Sheep Detectives?",
+        "clue2-datatype":  "text",
+        "answer":  "sheperd",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What is George\u0027s occupation in The Sheep Detectives?",
+        "clue2-datatype":  "text",
+        "answer":  "sheperd",
+        "guess-limit":  "7"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "What genre of books does George read to his sheep in The Sheep Detectives? _____ fiction",
+        "clue2-datatype":  "text",
+        "answer":  "detective",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue1":  "Complete this sentence.",
+        "clue2":  "What genre of books does George read to his sheep in The Sheep Detectives? _____ fiction",
+        "clue2-datatype":  "text",
+        "answer":  "detective",
+        "guess-limit":  "8"
+    },
+    {
+        "level":  "EASY",
+        "score":  "500",
+        "clue2":  "What is the name of the village in The Sheep Detectives?",
+        "clue2-datatype":  "text",
+        "answer":  "denbrook",
+        "guess-limit":  "9"
+    },
+    {
+        "level":  "NORMAL",
+        "score":  "500",
+        "clue2":  "What is the name of the village in The Sheep Detectives?",
+        "clue2-datatype":  "text",
+        "answer":  "denbrook",
         "guess-limit":  "9"
     }
 ];

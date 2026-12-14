@@ -183,7 +183,7 @@ function guessLetter(letter, btn) {
             message.classList.add("text-success");
             deltaScore = (maxScore / Number(q.limit || 8)) * (Number(q.limit || 8) - incorrectGuesses);
             deltaScore = Math.round(deltaScore / 5) * 5;
-            message.textContent = "Correct! +" + deltaScore + " points!";
+            message.innerHTML = `<p>Correct! +${deltaScore} points!</p><p class="text-muted fs-6">Select "Next Question" <i class="bi bi-arrow-right"></i></p>`;
             disableAllLetters();
             score += deltaScore;
             scoreEl.textContent = score;
@@ -201,7 +201,7 @@ function guessLetter(letter, btn) {
         if (incorrectGuesses >= q.limit) {
             message.classList.remove("text-success");
             message.classList.add("text-danger");
-            message.innerHTML = `Out of guesses! -100 points!<br>The answer was: ${answer.toUpperCase()}.`;
+            message.innerHTML = `<p>Out of guesses! -100 points!<br><span class="text-primary">The answer was: ${answer.toUpperCase()}.</span></p><p class="text-muted fs-6">Select "Next Question" <i class="bi bi-arrow-right"></i></p>`;
             disableAllLetters();
             score -= 100;
             scoreEl.textContent = score;
