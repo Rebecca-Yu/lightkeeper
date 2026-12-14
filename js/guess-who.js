@@ -48,7 +48,12 @@ function shuffle(arr) {
 }
 
 function points(clueNumber) {
-  return [500, 400, 300, 200, 100][clueNumber - 1] || 0;
+    const pts = 600 - (clueNumber * 100);
+    return Math.max(100, pts);
+}
+
+function getClueIndex() {
+    return (clueNumber - 1) % currentCharacter.clues.length;
 }
 
 // ===============================
@@ -115,15 +120,20 @@ function nextCharacter() {
 }
 
 function nextClue() {
-  if (clueNumber >= 5) {
-    clueHeader.textContent = ``;
-    clueBox.textContent = "No more clues...";
-    return;
-  }
+    clueNumber++;
+    if (clueNumber > 5) {
+        clueHeader.textContent = "";
+        clueBox.textContent = "No more clues...";
 
-  clueNumber++;
-  clueHeader.textContent = `CLUE #${clueNumber}`;
-  clueBox.textContent = `${currentCharacter.clues[clueNumber - 1]}`;
+        if (clueNumber > 6) {
+            clueNumber = 1;
+            clueHeader.textContent = "CLUE #1";
+            clueBox.textContent = currentCharacter.clues[0];
+        }
+        return;
+    }
+    clueHeader.textContent = `CLUE #${clueNumber}`;
+    clueBox.textContent = currentCharacter.clues[clueNumber - 1];
 }
 
 function handleGuess(guessName) {
@@ -165,8 +175,9 @@ function handleGuess(guessName) {
     clueHeader.textContent = ``;
     clueBox.innerHTML = `<p class="text-danger">Incorrect guess. -100 points.</p>`;
     setTimeout(() => {
-      clueHeader.textContent = `CLUE #${clueNumber}`;
-      clueBox.textContent = `${currentCharacter.clues[clueNumber - 1]}`;
+      const clueIndex = getClueIndex();
+      clueHeader.textContent = `CLUE #${clueIndex + 1}`;
+      clueBox.textContent = currentCharacter.clues[clueIndex];
     }, 1500);
 
     guessBtn.classList.remove("btn-light");
@@ -176,6 +187,8 @@ function handleGuess(guessName) {
 }
 
 function restartGame() {
+  logEvent("RESTART");
+
   score = 0;
   round = 0;
   scoreEl.textContent = score;
@@ -204,12 +217,12 @@ function loadQuestions() {
       character: q.saint || "",
       chinese: q.chinese || "",
       clues: [
-          q.clue1 || "",
-          q.clue2 || "",
-          q.clue3 || "",
-          q.clue4 || "",
-          q.clue5 || ""
-      ]
+          q.clue1,
+          q.clue2,
+          q.clue3,
+          q.clue4,
+          q.clue5
+      ].filter(Boolean)
   }));
 
   order = shuffle([...Array(characters.length).keys()]);
@@ -242,6 +255,8 @@ function startGameTimer() {
 }
 
 function endGame() {
+    logEvent("TIMES UP");
+
     clearInterval(gameTimerInterval);
     nextClueBtn.disabled = true;
     nextCharacterBtn.disabled = true;
@@ -249,6 +264,40 @@ function endGame() {
 
     const modal = new bootstrap.Modal(document.getElementById("timeUpModal"));
     modal.show();
+}
+
+// ===============================
+// WRITING SCORE LOGS
+// ===============================
+function logEvent(event) {
+    let current = localStorage.getItem("guessWhoLog");
+    if (!current) {
+        current = "Timestamp,Score,Event\n";
+    }
+    current += `${new Date().toISOString()},${score},${event}\n`;
+    localStorage.setItem("guessWhoLog", current);
+}
+
+function exportLog() {
+    const text = localStorage.getItem("guessWhoLog") || "";
+    const blob = new Blob([text], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "guess_who_log.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+function clearLog() {
+    if (confirm("Delete all saved logs?")) {
+        localStorage.removeItem("enlightenMeLog");
+        alert("Logs cleared.");
+    }
 }
 
 

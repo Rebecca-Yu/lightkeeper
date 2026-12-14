@@ -58,6 +58,8 @@ const tryAgainBtn = document.getElementById("tryAgainBtn");
 // RESTART
 // ===============================
 function restartGame() {
+    logEvent("RESTART");
+
     // Reset game state
     currentLevel = 1;
     currentIndexByLevel = { 1: 0, 2: 0, 3: 0 };
@@ -686,11 +688,47 @@ function startGameTimer() {
 }
 
 function endGame() {
+    logEvent("TIMES UP");
+
     checkBtn.disabled = true;
     document.getElementById("finalScore").textContent = totalScore;
 
     const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("timeUpModal"));
     modal.show();
+}
+
+// ===============================
+// WRITING SCORE LOGS
+// ===============================
+function logEvent(event) {
+    let current = localStorage.getItem("secretRecipeLog");
+    if (!current) {
+        current = "Timestamp,Score,Event\n";
+    }
+    current += `${new Date().toISOString()},${score},${event}\n`;
+    localStorage.setItem("secretRecipeLog", current);
+}
+
+function exportLog() {
+    const text = localStorage.getItem("secretRecipeLog") || "";
+    const blob = new Blob([text], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "secret_recipe_log.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+function clearLog() {
+    if (confirm("Delete all saved logs?")) {
+        localStorage.removeItem("enlightenMeLog");
+        alert("Logs cleared.");
+    }
 }
 
 

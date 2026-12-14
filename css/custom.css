@@ -26,11 +26,24 @@ html, body {
     background-color: black;
 }
 
-.home {
+#navbar {
+    opacity: 0.1;
+    transition: opacity 0.3s;
+}
+
+#navbar:hover {
+    opacity: 1;
+}
+
+.home, .trash{
     color: white;
 }
 .home:hover { 
     color: turquoise;
+}
+
+.trash:hover { 
+    color: red;
 }
 
 .pinpad-btn, .pinpad {

@@ -58,6 +58,8 @@ function shuffle(arr) {
 }
 
 function restartGame() {
+    logEvent("RESTART");
+
     deltaScore = 0;
     score = 0;
     currentIndex = 0;
@@ -279,12 +281,48 @@ function startGameTimer() {
 }
 
 function endGame() {
+    logEvent("TIMES UP");
+
     clearInterval(gameTimerInterval);
     nextBtn.disabled = true;
     document.getElementById("finalScore").textContent = score;
 
     const modal = new bootstrap.Modal(document.getElementById("timeUpModal"));
     modal.show();
+}
+
+// ===============================
+// WRITING SCORE LOGS
+// ===============================
+function logEvent(event) {
+    let current = localStorage.getItem("enlightenMeLog");
+    if (!current) {
+        current = "Timestamp,Score,Event\n";
+    }
+    current += `${new Date().toISOString()},${score},${event}\n`;
+    localStorage.setItem("enlightenMeLog", current);
+}
+
+function exportLog() {
+    const text = localStorage.getItem("enlightenMeLog") || "";
+    const blob = new Blob([text], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "enlighten_me_log.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+function clearLog() {
+    if (confirm("Delete all saved logs?")) {
+        localStorage.removeItem("enlightenMeLog");
+        alert("Logs cleared.");
+    }
 }
 
 
