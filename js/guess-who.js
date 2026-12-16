@@ -12,6 +12,7 @@ let clueCount = 1;
 let score = 0;
 let round = 0;
 let finished = false;
+let incorrectGuessTimeout;
 let gameTimerInterval;
 let gameSeconds = gameduration * 60;
 
@@ -148,6 +149,7 @@ function handleGuess(guessName) {
   const characterClass = guess.replace(/\s+/g, '-').replace(/\./g, '');
   const guessBtn = document.querySelector(`.${characterClass}`);
 
+  clearTimeout(incorrectGuessTimeout);
   if (guess === correct) {
     const pts = points(clueCount);
     score += pts;
@@ -177,7 +179,7 @@ function handleGuess(guessName) {
     scoreEl.textContent = score;
     clueHeader.textContent = ``;
     clueBox.innerHTML = `<p class="text-danger">Incorrect guess. -100 points.</p>`;
-    setTimeout(() => {
+    incorrectGuessTimeout = setTimeout(() => {
       const clueIndex = getClueIndex();
       clueHeader.textContent = `CLUE #${clueIndex + 1}`;
       clueBox.textContent = currentCharacter.clues[clueIndex];
@@ -203,13 +205,14 @@ function restartGame() {
   nextCharacter();
 
   // Reset timers
-    clearInterval(gameTimerInterval);
-    gameSeconds = gameduration * 60;
-    gameTimerEl.textContent = `${gameduration}:00`;
+  clearTimeout(incorrectGuessTimeout);
+  clearInterval(gameTimerInterval);
+  gameSeconds = gameduration * 60;
+  gameTimerEl.textContent = `${gameduration}:00`;
 
-    // return to start screen
-    startScreen.hidden = false;
-    gameScreen.hidden = true;
+  // return to start screen
+  startScreen.hidden = false;
+  gameScreen.hidden = true;
 }
 
 // ===============================
@@ -259,7 +262,8 @@ function startGameTimer() {
 
 function endGame() {
     logEvent("TIMES UP");
-
+  
+    clearTimeout(incorrectGuessTimeout);
     clearInterval(gameTimerInterval);
     nextClueBtn.disabled = true;
     nextCharacterBtn.disabled = true;
@@ -298,7 +302,7 @@ function exportLog() {
 
 function clearLog() {
     if (confirm("Delete all saved logs?")) {
-        localStorage.removeItem("enlightenMeLog");
+        localStorage.removeItem("guessWhoLog");
         alert("Logs cleared.");
     }
 }

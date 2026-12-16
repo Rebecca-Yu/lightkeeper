@@ -544,7 +544,7 @@ function exportLog() {
 
 function clearLog() {
     if (confirm("Delete all saved logs?")) {
-        localStorage.removeItem("enlightenMeLog");
+        localStorage.removeItem("acrossTheWallLog");
         alert("Logs cleared.");
     }
 }
