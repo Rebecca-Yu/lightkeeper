@@ -8,6 +8,7 @@ let order = [];
 let index = -1;
 let currentCharacter = null;
 let clueNumber = 1;
+let clueCount = 1;
 let score = 0;
 let round = 0;
 let finished = false;
@@ -47,8 +48,8 @@ function shuffle(arr) {
   return arr;
 }
 
-function points(clueNumber) {
-    const pts = 600 - (clueNumber * 100);
+function points(clueCount) {
+    const pts = 600 - (clueCount * 100);
     return Math.max(100, pts);
 }
 
@@ -101,6 +102,7 @@ function nextCharacter() {
 
   currentCharacter = characters[order[index]];
   clueNumber = 1;
+  clueCount = 1;
   round++;
   roundEl.textContent = round;
   finished = false;
@@ -121,6 +123,7 @@ function nextCharacter() {
 
 function nextClue() {
     clueNumber++;
+    clueCount++;
     if (clueNumber > 5) {
         clueHeader.textContent = "";
         clueBox.textContent = "No more clues...";
@@ -146,7 +149,7 @@ function handleGuess(guessName) {
   const guessBtn = document.querySelector(`.${characterClass}`);
 
   if (guess === correct) {
-    const pts = points(clueNumber);
+    const pts = points(clueCount);
     score += pts;
     scoreEl.textContent = score;
 
