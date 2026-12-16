@@ -705,7 +705,7 @@ function logEvent(event) {
     if (!current) {
         current = "Timestamp,Score,Event\n";
     }
-    current += `${new Date().toISOString()},${score},${event}\n`;
+    current += `${new Date().toISOString()},${totalScore},${event}\n`;
     localStorage.setItem("secretRecipeLog", current);
 }
 
